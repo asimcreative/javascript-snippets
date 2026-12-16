@@ -48,7 +48,8 @@ export function slugify(text) {
 
 /**
  * Split text into lowercase words, understanding camelCase, snake_case,
- * kebab-case and spaces. The base for the case converters below.
+ * kebab-case, acronyms and spaces. The case converters below use the same
+ * rules.
  * @param {string} text
  * @returns {string[]}
  * @example
@@ -71,7 +72,12 @@ export function words(text) {
  * camelCase('order_total amount') // => 'orderTotalAmount'
  */
 export function camelCase(text) {
-  return words(text)
+  const parts = text
+    .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .match(/[\p{L}\p{N}]+/gu) ?? [];
+  return parts
+    .map((w) => w.toLowerCase())
     .map((w, i) => (i === 0 ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join('');
 }
@@ -84,7 +90,11 @@ export function camelCase(text) {
  * kebabCase('orderTotal Amount') // => 'order-total-amount'
  */
 export function kebabCase(text) {
-  return words(text).join('-');
+  const parts = text
+    .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .match(/[\p{L}\p{N}]+/gu) ?? [];
+  return parts.map((w) => w.toLowerCase()).join('-');
 }
 
 /**
@@ -95,7 +105,11 @@ export function kebabCase(text) {
  * snakeCase('orderTotal-Amount') // => 'order_total_amount'
  */
 export function snakeCase(text) {
-  return words(text).join('_');
+  const parts = text
+    .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .match(/[\p{L}\p{N}]+/gu) ?? [];
+  return parts.map((w) => w.toLowerCase()).join('_');
 }
 
 /**
