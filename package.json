@@ -1,0 +1,37 @@
+{
+  "name": "javascript-snippets",
+  "version": "1.0.0",
+  "description": "120+ practical modern JavaScript snippets for arrays, objects, strings, dates, Intl (PKR, Urdu), DOM, async, fetch with retry and timeout, storage, URLs, clipboard, debounce, throttle and validation. Every snippet is tested.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check"
+  },
+  "keywords": [
+    "javascript",
+    "javascript-snippets",
+    "es2023",
+    "debounce",
+    "throttle",
+    "fetch-retry",
+    "intl",
+    "pkr",
+    "urdu",
+    "utilities"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/javascript-snippets/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/javascript-snippets.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/javascript-snippets/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
