@@ -12,7 +12,7 @@ export function setupDom(html = '<!doctype html><html><body></body></html>', url
   const names = [
     'window', 'document', 'navigator', 'location', 'localStorage', 'sessionStorage',
     'HTMLElement', 'Element', 'Node', 'Event', 'CustomEvent', 'FormData',
-    'HTMLFormElement', 'HTMLInputElement', 'DocumentFragment', 'requestAnimationFrame',
+    'HTMLFormElement', 'HTMLInputElement', 'RadioNodeList', 'MouseEvent', 'KeyboardEvent', 'DocumentFragment', 'requestAnimationFrame',
     'cancelAnimationFrame', 'getComputedStyle',
   ];
   const previous = new Map();
