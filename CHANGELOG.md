@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- 139 snippets in 14 categories: arrays, objects, strings, numbers, dates,
+  Intl (PKR, Urdu, locales), DOM, async, fetch and HTTP, storage and cookies,
+  URLs, clipboard, debounce/throttle and functions, and validation.
+- Pakistan-focused helpers: `formatPKR`, `formatLakh`, `toLakhCrore`,
+  `formatUrduDate`, Urdu and Latin digit conversion, `isCNIC`, `formatCNIC`,
+  `isPakistaniMobile`, `toE164PK`, `isPakistanIBAN`, `isPakistanPostalCode`
+  and `whatsappLink`.
+- `fetchWithRetry` with exponential backoff, jitter, per-try timeouts,
+  `Retry-After` support and safe-method rules, plus `fetchWithTimeout`,
+  `fetchJSON`, `postJSON`, `fetchAllPages` and `createApiClient`.
+- Unit tests for every snippet with `node --test`: DOM, clipboard and cookie
+  snippets run in jsdom, fetch snippets against a local HTTP server, timers on
+  the mock clock.
+- Documentation examples written as `call() // => result` run as tests.
+- `scripts/build.js` builds one Markdown page per category, the site data and
+  the README index from the JSDoc in `src/`, with a `--check` mode and a test
+  that fails when they drift.
+- Searchable preview site (`index.html`) with category filters, deep links,
+  one-click copy, syntax colouring, light and dark themes, keyboard support and
+  a layout that works down to 360px.

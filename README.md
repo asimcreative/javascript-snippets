@@ -1,6 +1,6 @@
 # JavaScript Snippets: 130+ practical, tested modern JS utilities
 
-Copy-paste JavaScript snippets for everyday work: arrays, objects, strings, numbers, dates, **Intl with PKR currency and Urdu**, DOM, async, **fetch with retry and timeout**, localStorage and cookies, URLs, clipboard, **debounce and throttle**, and form validation (including **Pakistani CNIC, mobile numbers and IBAN**). Every snippet is plain modern JavaScript (ES2023) with no dependencies, documented with JSDoc, and covered by `node --test`.
+Copy-paste **JavaScript snippets** for everyday work: arrays, objects, strings, numbers, dates, **Intl with PKR currency and Urdu**, DOM, async, **fetch with retry and timeout**, localStorage and cookies, URLs, clipboard, **debounce and throttle**, and form validation (including **Pakistani CNIC, mobile numbers and IBAN**). Every snippet is plain modern JavaScript (ES2023) with no dependencies, documented with JSDoc, and covered by `node --test`.
 
 **Live demo and search:** https://asimcreative.github.io/javascript-snippets/
 
@@ -9,7 +9,7 @@ Copy-paste JavaScript snippets for everyday work: arrays, objects, strings, numb
 ## Features
 
 - **Practical, not clever.** Each snippet solves a real problem you meet in web apps and stores: retrying a flaky API, formatting rupees, validating a CNIC, copying an order number, closing a menu on outside click.
-- **Tested.** Every exported function has unit tests. DOM, clipboard and cookie snippets run against [jsdom](https://github.com/jsdom/jsdom); fetch snippets run against a real local HTTP server; timers use the `node:test` mock clock.
+- **Tested.** Every exported function has unit tests (245 tests in total). DOM, clipboard and cookie snippets run against [jsdom](https://github.com/jsdom/jsdom); fetch snippets run against a real local HTTP server; timers use the `node:test` mock clock. The preview site has smoke tests too.
 - **Examples that run.** Lines in the docs written as `call() // => result` are executed by the test suite, so the examples cannot drift from the code.
 - **Self-contained.** Copy one function and it works. No snippet imports another.
 - **Unicode and locale aware.** `Intl.Segmenter` for truncation and word counts, `Intl.NumberFormat` for PKR and lakh/crore, Urdu dates and digits, RTL detection.
