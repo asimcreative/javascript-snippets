@@ -1,10 +1,12 @@
 # JavaScript Snippets: 130+ practical, tested modern JS utilities
 
-Copy-paste **JavaScript snippets** for everyday work: arrays, objects, strings, numbers, dates, **Intl with PKR currency and Urdu**, DOM, async, **fetch with retry and timeout**, localStorage and cookies, URLs, clipboard, **debounce and throttle**, and form validation (including **Pakistani CNIC, mobile numbers and IBAN**). Every snippet is plain modern JavaScript (ES2023) with no dependencies, documented with JSDoc, and covered by `node --test`.
+JavaScript Snippets is a free, open-source collection of 130+ practical, tested modern JavaScript functions for web developers: copy-paste **JavaScript snippets** for arrays, objects, strings, numbers, dates, **Intl with PKR currency and Urdu**, DOM, async, **fetch with retry and timeout**, localStorage and cookies, URLs, clipboard, **debounce and throttle**, and form validation (including **Pakistani CNIC, mobile numbers and IBAN**). Every snippet is plain modern JavaScript (ES2023) with no dependencies, documented with JSDoc, and covered by `node --test`. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Live demo and search:** https://asimcreative.github.io/javascript-snippets/
+**Live demo and search: https://asimcreative.github.io/javascript-snippets/** · Get the source: `git clone https://github.com/asimcreative/javascript-snippets.git`
 
 [![CI](https://github.com/asimcreative/javascript-snippets/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/javascript-snippets/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-2563eb) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2563eb) ![Node 22+](https://img.shields.io/badge/node-22%2B-2563eb)
+
+![JavaScript Snippets search page with category filters and snippet cards showing code and copy buttons](docs/screenshot.png)
 
 ## Features
 
@@ -122,15 +124,25 @@ To preview the site locally, open `index.html` in a browser (no server needed), 
 
 ## FAQ
 
-**Why not just use lodash?** Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship.
+### Why not just use lodash?
 
-**Which browsers and runtimes are supported?** Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as `AbortSignal.any`, `Array.prototype.toSorted` and `Intl.Segmenter`; they are noted in the descriptions.
+Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship.
 
-**Why do the Intl results look slightly different in my browser?** Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after `Rs`) or punctuation can differ slightly between versions. The tests compare with plain spaces for this reason.
+### Which browsers and runtimes are supported?
 
-**Do the Pakistan validators check NADRA or a bank?** No. `isCNIC`, `isPakistaniMobile` and `isPakistanIBAN` check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service.
+Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as `AbortSignal.any`, `Array.prototype.toSorted` and `Intl.Segmenter`; they are noted in the descriptions.
 
-**Can I use these in commercial projects?** Yes. The code is MIT licensed.
+### Why do the Intl results look slightly different in my browser?
+
+Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after `Rs`) or punctuation can differ slightly between versions. The tests compare with plain spaces for this reason.
+
+### Do the Pakistan validators check NADRA or a bank?
+
+No. `isCNIC`, `isPakistaniMobile` and `isPakistanIBAN` check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service.
+
+### Can I use these in commercial projects?
+
+Yes. The code is MIT licensed.
 
 ## Contributing
 
