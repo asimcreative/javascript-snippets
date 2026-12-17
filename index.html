@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JavaScript Snippets: 130+ tested modern JS utilities (fetch retry, debounce, Intl PKR, Urdu)</title>
-  <meta name="description" content="Search 130+ practical, tested modern JavaScript snippets: arrays, objects, strings, dates, Intl with PKR and Urdu, DOM, async, fetch with retry and timeout, localStorage, URLs, clipboard, debounce, throttle and validation. Copy with one click.">
+  <title>JavaScript Snippets: 130+ tested modern JS utilities</title>
+  <meta name="description" content="Search 130+ tested JavaScript snippets: arrays, dates, Intl with PKR and Urdu, DOM, fetch retry, debounce, throttle and validation. Copy in one click.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
@@ -16,10 +16,81 @@
   <meta property="og:description" content="Copy-paste JavaScript for arrays, dates, Intl (PKR, Urdu), DOM, async, fetch with retry and timeout, storage, clipboard, debounce, throttle and validation. Every snippet is tested.">
   <meta property="og:url" content="https://asimcreative.github.io/javascript-snippets/">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://asimcreative.github.io/javascript-snippets/docs/screenshot.png">
+  <meta property="og:image:alt" content="JavaScript Snippets search page with category filters and snippet cards">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="JavaScript Snippets: 130+ tested modern JS utilities">
   <meta name="twitter:description" content="Searchable, tested, copy-paste JavaScript snippets: fetch retry, debounce, throttle, Intl PKR and Urdu, DOM, validation.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "JavaScript Snippets",
+    "description": "130+ practical, tested modern JavaScript snippets for arrays, objects, strings, dates, Intl with PKR and Urdu, DOM, async, fetch with retry and timeout, storage, URLs, clipboard, debounce, throttle and validation.",
+    "url": "https://asimcreative.github.io/javascript-snippets/",
+    "codeRepository": "https://github.com/asimcreative/javascript-snippets",
+    "programmingLanguage": "JavaScript",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "image": "https://asimcreative.github.io/javascript-snippets/docs/screenshot.png",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why not just use lodash?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which browsers and runtimes are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as AbortSignal.any, Array.prototype.toSorted and Intl.Segmenter; they are noted in the descriptions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do the Intl results look slightly different in my browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after Rs) or punctuation can differ slightly between versions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the Pakistan validators check NADRA or a bank?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. isCNIC, isPakistaniMobile and isPakistanIBAN check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use these snippets in commercial projects?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The code is MIT licensed, so you can copy it into personal and commercial projects."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Apply the saved or system theme before first paint to avoid a flash.
@@ -76,6 +147,35 @@
       <noscript><p class="empty">The search needs JavaScript. Browse the Markdown docs in the <a href="https://github.com/asimcreative/javascript-snippets/tree/main/docs">docs folder</a> instead.</p></noscript>
     </section>
     <p class="empty wrap" id="empty" hidden>No snippets match. Try a shorter word, or <button type="button" class="link-button" id="clear">clear the search</button>.</p>
+    <section class="wrap about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About JavaScript Snippets</h2>
+        <p>JavaScript Snippets is a free, open-source collection of 130+ practical modern JavaScript functions for web developers, from arrays and dates to Intl with PKR and Urdu, fetch with retry and timeout, debounce, throttle and Pakistani form validation. Every snippet is plain ES2023 with no dependencies and is covered by tests. It is built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>, and every category is also documented in <a href="https://github.com/asimcreative/javascript-snippets/tree/main/docs">Markdown</a>.</p>
+      </div>
+      <h2 class="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Why not just use lodash?</h3>
+          <p>Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which browsers and runtimes are supported?</h3>
+          <p>Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as <code>AbortSignal.any</code>, <code>Array.prototype.toSorted</code> and <code>Intl.Segmenter</code>; they are noted in the descriptions.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why do the Intl results look slightly different in my browser?</h3>
+          <p>Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after Rs) or punctuation can differ slightly between versions.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do the Pakistan validators check NADRA or a bank?</h3>
+          <p>No. <code>isCNIC</code>, <code>isPakistaniMobile</code> and <code>isPakistanIBAN</code> check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I use these snippets in commercial projects?</h3>
+          <p>Yes. The code is MIT licensed, so you can copy it into personal and commercial projects.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
