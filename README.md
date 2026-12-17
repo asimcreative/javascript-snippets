@@ -122,20 +122,15 @@ To preview the site locally, open `index.html` in a browser (no server needed), 
 
 ## FAQ
 
-**Why not just use lodash?**
-Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship.
+**Why not just use lodash?** Modern JavaScript covers most of what utility libraries used to provide. These snippets fill the gaps in a few lines each, so you can add only what you need and read every line you ship.
 
-**Which browsers and runtimes are supported?**
-Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as `AbortSignal.any`, `Array.prototype.toSorted` and `Intl.Segmenter`; they are noted in the descriptions.
+**Which browsers and runtimes are supported?** Current versions of Chrome, Edge, Firefox and Safari, and Node.js 22 or newer. A few snippets use newer APIs such as `AbortSignal.any`, `Array.prototype.toSorted` and `Intl.Segmenter`; they are noted in the descriptions.
 
-**Why do the Intl results look slightly different in my browser?**
-Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after `Rs`) or punctuation can differ slightly between versions. The tests compare with plain spaces for this reason.
+**Why do the Intl results look slightly different in my browser?** Browsers ship their own copy of the Unicode CLDR data, so spacing (for example a no-break space after `Rs`) or punctuation can differ slightly between versions. The tests compare with plain spaces for this reason.
 
-**Do the Pakistan validators check NADRA or a bank?**
-No. `isCNIC`, `isPakistaniMobile` and `isPakistanIBAN` check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service.
+**Do the Pakistan validators check NADRA or a bank?** No. `isCNIC`, `isPakistaniMobile` and `isPakistanIBAN` check the format (and the IBAN checksum), which catches typos before you send data to a server. Real verification needs the relevant service.
 
-**Can I use these in commercial projects?**
-Yes. The code is MIT licensed.
+**Can I use these in commercial projects?** Yes. The code is MIT licensed.
 
 ## Contributing
 
