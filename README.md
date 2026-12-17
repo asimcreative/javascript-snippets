@@ -4,7 +4,7 @@ Copy-paste **JavaScript snippets** for everyday work: arrays, objects, strings, 
 
 **Live demo and search:** https://asimcreative.github.io/javascript-snippets/
 
-![License: MIT](https://img.shields.io/badge/license-MIT-2563eb) ![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-2563eb) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2563eb) ![Node 22+](https://img.shields.io/badge/node-22%2B-2563eb)
+[![CI](https://github.com/asimcreative/javascript-snippets/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/javascript-snippets/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-2563eb) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2563eb) ![Node 22+](https://img.shields.io/badge/node-22%2B-2563eb)
 
 ## Features
 
