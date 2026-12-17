@@ -16,7 +16,7 @@ JavaScript Snippets is a free, open-source collection of 130+ practical, tested 
 - **Self-contained.** Copy one function and it works. No snippet imports another.
 - **Unicode and locale aware.** `Intl.Segmenter` for truncation and word counts, `Intl.NumberFormat` for PKR and lakh/crore, Urdu dates and digits, RTL detection.
 - **Safe by default.** Prototype pollution guards in `setPath` and `deepMerge`, open redirect checks, HTML escaping, cookies with `SameSite` and `Secure`.
-- **Searchable preview site.** Filter by category, search names and descriptions, copy code with one click. Light and dark themes, keyboard friendly, works offline.
+- **Searchable preview site.** Filter by category, search names and descriptions, copy code with one click. Light and dark themes, keyboard friendly.
 
 ## Snippet index
 
