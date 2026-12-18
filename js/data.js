@@ -992,7 +992,7 @@ window.SNIPPETS = {
   {
    "name": "roundTo",
    "category": "numbers",
-   "description": "Round to a number of decimal places without the usual floating point surprises (`1.005` rounds to `1.01`, not `1`).",
+   "description": "Round to a number of decimal places without the usual floating point surprises (`1.005` rounds to `1.01`, not `1`). Works for very small and very large numbers too, which JavaScript writes as `1e-7` or `1e+21`.",
    "params": [
     {
      "name": "value",
@@ -1010,8 +1010,8 @@ window.SNIPPETS = {
     }
    ],
    "returns": "number",
-   "code": "function roundTo(value, decimals = 0) {\n  const sign = Math.sign(value) || 1;\n  const abs = Math.abs(value);\n  return sign * Number(Math.round(Number(`${abs}e${decimals}`)) + `e${-decimals}`);\n}",
-   "example": "roundTo(1.005, 2) // => 1.01\nroundTo(1234.5678, -2) // => 1200",
+   "code": "function roundTo(value, decimals = 0) {\n  const sign = Math.sign(value) || 1;\n  // Move the decimal point by editing the exponent, so no multiplication\n  // error creeps in. String(n) may already use exponent notation.\n  const shift = (n, places) => {\n    const [mantissa, exponent = '0'] = String(n).split('e');\n    return Number(`${mantissa}e${Number(exponent) + places}`);\n  };\n  return sign * shift(Math.round(shift(Math.abs(value), decimals)), -decimals);\n}",
+   "example": "roundTo(1.005, 2) // => 1.01\nroundTo(1234.5678, -2) // => 1200\nroundTo(0.000000123, 8) // => 0.00000012",
    "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L15"
   },
   {
@@ -1044,7 +1044,7 @@ window.SNIPPETS = {
    "returns": "number",
    "code": "function randomInt(min, max, random = Math.random) {\n  const lo = Math.ceil(min);\n  const hi = Math.floor(max);\n  return Math.floor(random() * (hi - lo + 1)) + lo;\n}",
    "example": "randomInt(1, 6) // 4 (random dice roll)",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L31"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L38"
   },
   {
    "name": "average",
@@ -1062,7 +1062,7 @@ window.SNIPPETS = {
    "returns": "number",
    "code": "function average(values) {\n  return values.length ? values.reduce((a, b) => a + b, 0) / values.length : NaN;\n}",
    "example": "average([4, 8, 6]) // => 6",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L46"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L53"
   },
   {
    "name": "median",
@@ -1080,7 +1080,7 @@ window.SNIPPETS = {
    "returns": "number",
    "code": "function median(values) {\n  if (!values.length) return NaN;\n  const sorted = values.toSorted((a, b) => a - b);\n  const mid = Math.floor(sorted.length / 2);\n  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;\n}",
    "example": "median([7, 1, 3]) // => 3\nmedian([1, 2, 3, 10]) // => 2.5",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L57"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L64"
   },
   {
    "name": "formatLakh",
@@ -1105,7 +1105,7 @@ window.SNIPPETS = {
    "returns": "string",
    "code": "function formatLakh(value, decimals = 0) {\n  return new Intl.NumberFormat('en-IN', { maximumFractionDigits: decimals }).format(value);\n}",
    "example": "formatLakh(12345678) // => '1,23,45,678'\nformatLakh(1500.756, 2) // => '1,500.76'",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L72"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L79"
   },
   {
    "name": "toLakhCrore",
@@ -1130,7 +1130,7 @@ window.SNIPPETS = {
    "returns": "string",
    "code": "function toLakhCrore(value, decimals = 2) {\n  const fmt = (n) => new Intl.NumberFormat('en', { maximumFractionDigits: decimals }).format(n);\n  const abs = Math.abs(value);\n  if (abs >= 1e7) return `${fmt(value / 1e7)} crore`;\n  if (abs >= 1e5) return `${fmt(value / 1e5)} lakh`;\n  return fmt(value);\n}",
    "example": "toLakhCrore(4500000) // => '45 lakh'\ntoLakhCrore(12500000) // => '1.25 crore'\ntoLakhCrore(95000) // => '95,000'",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L86"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L93"
   },
   {
    "name": "formatCompact",
@@ -1155,7 +1155,7 @@ window.SNIPPETS = {
    "returns": "string",
    "code": "function formatCompact(value, locale = 'en') {\n  return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(value);\n}",
    "example": "formatCompact(1250) // => '1.3K'\nformatCompact(2500000) // => '2.5M'",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L105"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L112"
   },
   {
    "name": "parseLocaleNumber",
@@ -1180,7 +1180,7 @@ window.SNIPPETS = {
    "returns": "number",
    "code": "function parseLocaleNumber(text, locale = 'en') {\n  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);\n  const group = parts.find((p) => p.type === 'group')?.value ?? ',';\n  const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.';\n  const cleaned = text\n    .replaceAll(group, '')\n    .replace(/[\\s  ]/g, '')\n    .replace(decimal, '.')\n    .replace(/[^\\d.-]/g, '');\n  return cleaned ? Number(cleaned) : NaN;\n}",
    "example": "parseLocaleNumber('1,23,456.50') // => 123456.5\nparseLocaleNumber('1.234,5', 'de-DE') // => 1234.5",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L119"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L126"
   },
   {
    "name": "percentOf",
@@ -1212,7 +1212,7 @@ window.SNIPPETS = {
    "returns": "number",
    "code": "function percentOf(part, total, decimals = 0) {\n  if (!total) return 0;\n  const factor = 10 ** decimals;\n  return Math.round((part / total) * 100 * factor) / factor;\n}",
    "example": "percentOf(37, 120) // => 31\npercentOf(1, 3, 1) // => 33.3",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L142"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/numbers.js#L149"
   },
   {
    "name": "addDays",

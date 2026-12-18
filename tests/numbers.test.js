@@ -17,6 +17,13 @@ test('roundTo avoids floating point surprises', () => {
   assert.equal(roundTo(-1.005, 2), -1.01);
   assert.equal(roundTo(1234.5678, -2), 1200);
   assert.equal(roundTo(7.5), 8);
+  // Numbers that String() writes in exponent notation.
+  assert.equal(roundTo(1e-7, 2), 0);
+  assert.equal(roundTo(0.000000123, 8), 0.00000012);
+  assert.equal(roundTo(2.5e-7, 7), 0.0000003);
+  assert.equal(roundTo(-2.5e-7, 7), -0.0000003);
+  assert.equal(roundTo(1.5e21), 1.5e21);
+  assert.equal(roundTo(1.23e25, -24), 1.2e25);
 });
 
 test('randomInt stays in range, ends included', () => {
