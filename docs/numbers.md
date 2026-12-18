@@ -44,7 +44,7 @@ clamp(-3, 0, 10) // => 0
 
 ## roundTo
 
-Round to a number of decimal places without the usual floating point surprises (`1.005` rounds to `1.01`, not `1`).
+Round to a number of decimal places without the usual floating point surprises (`1.005` rounds to `1.01`, not `1`). Works for very small and very large numbers too, which JavaScript writes as `1e-7` or `1e+21`.
 
 | Parameter | Type | Notes |
 | --- | --- | --- |
@@ -56,8 +56,13 @@ Returns `number`.
 ```js
 function roundTo(value, decimals = 0) {
   const sign = Math.sign(value) || 1;
-  const abs = Math.abs(value);
-  return sign * Number(Math.round(Number(`${abs}e${decimals}`)) + `e${-decimals}`);
+  // Move the decimal point by editing the exponent, so no multiplication
+  // error creeps in. String(n) may already use exponent notation.
+  const shift = (n, places) => {
+    const [mantissa, exponent = '0'] = String(n).split('e');
+    return Number(`${mantissa}e${Number(exponent) + places}`);
+  };
+  return sign * shift(Math.round(shift(Math.abs(value), decimals)), -decimals);
 }
 ```
 
@@ -66,6 +71,7 @@ Example:
 ```js
 roundTo(1.005, 2) // => 1.01
 roundTo(1234.5678, -2) // => 1200
+roundTo(0.000000123, 8) // => 0.00000012
 ```
 
 ## randomInt
