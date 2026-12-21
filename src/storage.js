@@ -124,18 +124,25 @@ export function isStorageAvailable(type = 'localStorage') {
 }
 
 /**
- * Read a cookie by name. Returns `null` when it is not set.
+ * Read a cookie by name. Returns `null` when it is not set. A cookie that is
+ * not valid percent-encoding (another script's `sale=50%`) is read as it is.
  * @param {string} name
  * @returns {string | null}
  * @example
  * const lang = getCookie('lang') ?? 'en';
  */
 export function getCookie(name) {
+  const decode = (text) => {
+    try {
+      return decodeURIComponent(text);
+    } catch {
+      return text;
+    }
+  };
   for (const part of document.cookie.split(';')) {
     const index = part.indexOf('=');
     if (index < 0) continue;
-    const key = decodeURIComponent(part.slice(0, index).trim());
-    if (key === name) return decodeURIComponent(part.slice(index + 1).trim());
+    if (decode(part.slice(0, index).trim()) === name) return decode(part.slice(index + 1).trim());
   }
   return null;
 }

@@ -2666,7 +2666,7 @@ window.SNIPPETS = {
   {
    "name": "getCookie",
    "category": "storage",
-   "description": "Read a cookie by name. Returns `null` when it is not set.",
+   "description": "Read a cookie by name. Returns `null` when it is not set. A cookie that is not valid percent-encoding (another script's `sale=50%`) is read as it is.",
    "params": [
     {
      "name": "name",
@@ -2677,7 +2677,7 @@ window.SNIPPETS = {
     }
    ],
    "returns": "string | null",
-   "code": "function getCookie(name) {\n  for (const part of document.cookie.split(';')) {\n    const index = part.indexOf('=');\n    if (index < 0) continue;\n    const key = decodeURIComponent(part.slice(0, index).trim());\n    if (key === name) return decodeURIComponent(part.slice(index + 1).trim());\n  }\n  return null;\n}",
+   "code": "function getCookie(name) {\n  const decode = (text) => {\n    try {\n      return decodeURIComponent(text);\n    } catch {\n      return text;\n    }\n  };\n  for (const part of document.cookie.split(';')) {\n    const index = part.indexOf('=');\n    if (index < 0) continue;\n    if (decode(part.slice(0, index).trim()) === name) return decode(part.slice(index + 1).trim());\n  }\n  return null;\n}",
    "example": "const lang = getCookie('lang') ?? 'en';",
    "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/storage.js#L126"
   },
@@ -2711,7 +2711,7 @@ window.SNIPPETS = {
    "returns": "void",
    "code": "function setCookie(name, value, options = {}) {\n  const { days, path = '/', sameSite = 'Lax', secure = globalThis.location?.protocol === 'https:', domain } = options;\n  let cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; path=${path}; SameSite=${sameSite}`;\n  if (days !== undefined) cookie += `; max-age=${Math.round(days * 86400)}`;\n  if (domain) cookie += `; domain=${domain}`;\n  if (secure || sameSite === 'None') cookie += '; Secure';\n  document.cookie = cookie;\n}",
    "example": "setCookie('lang', 'ur', { days: 365 });\nsetCookie('lang', '', { days: -1 }); // delete",
-   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/storage.js#L143"
+   "source": "https://github.com/asimcreative/javascript-snippets/blob/main/src/storage.js#L150"
   },
   {
    "name": "parseQuery",
