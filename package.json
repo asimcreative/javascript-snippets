@@ -1,6 +1,6 @@
 {
   "name": "javascript-snippets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "130+ practical modern JavaScript snippets for arrays, objects, strings, dates, Intl (PKR, Urdu), DOM, async, fetch with retry and timeout, storage, URLs, clipboard, debounce, throttle and validation. Every snippet is tested.",
   "type": "module",
   "private": true,
