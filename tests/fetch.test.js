@@ -173,3 +173,26 @@ test('createApiClient joins paths, sends headers and JSON', async () => {
   assert.equal(await api.get('empty'), null);
   await assert.rejects(api.get('nothing-here'), (e) => e.status === 404);
 });
+
+test('fetchJSON and postJSON keep headers given as a Headers object or pairs', async () => {
+  const asHeaders = await fetchJSON(`${base}/echo`, { headers: new Headers({ Authorization: 'Bearer t0ken' }) });
+  assert.equal(asHeaders.headers.authorization, 'Bearer t0ken');
+  assert.equal(asHeaders.headers.accept, 'application/json');
+
+  const asPairs = await postJSON(`${base}/echo`, { a: 1 }, { headers: [['X-Request-Id', '42']] });
+  assert.equal(asPairs.headers['x-request-id'], '42');
+  assert.equal(asPairs.headers['content-type'], 'application/json');
+  assert.deepEqual(asPairs.body, { a: 1 });
+});
+
+test('a caller header replaces the default whatever its letter case', async () => {
+  const reply = await fetchJSON(`${base}/echo`, { headers: { accept: 'application/problem+json' } });
+  assert.equal(reply.headers.accept, 'application/problem+json');
+});
+
+test('createApiClient accepts Headers objects and lets a request override the client', async () => {
+  const api = createApiClient(base, { headers: () => new Headers({ Authorization: 'Bearer client', 'X-App': 'shop' }) });
+  const reply = await api.get('echo', { headers: { authorization: 'Bearer request' } });
+  assert.equal(reply.headers.authorization, 'Bearer request');
+  assert.equal(reply.headers['x-app'], 'shop');
+});

@@ -85,10 +85,10 @@ export async function fetchWithRetry(url, options = {}) {
  * const products = await fetchJSON('/api/products?category=shoes');
  */
 export async function fetchJSON(url, init = {}) {
-  const response = await fetch(url, {
-    ...init,
-    headers: { Accept: 'application/json', ...init.headers },
-  });
+  // Headers accepts an object, an array of pairs or another Headers; spreading would lose the last two.
+  const headers = new Headers(init.headers);
+  if (!headers.has('Accept')) headers.set('Accept', 'application/json');
+  const response = await fetch(url, { ...init, headers });
   const text = await response.text();
   let body = text;
   try {
@@ -116,12 +116,11 @@ export async function fetchJSON(url, init = {}) {
  * const order = await postJSON('/api/orders', { items, payment: 'cod' });
  */
 export async function postJSON(url, data, init = {}) {
-  const response = await fetch(url, {
-    method: 'POST',
-    ...init,
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...init.headers },
-    body: JSON.stringify(data),
-  });
+  const headers = new Headers(init.headers);
+  for (const name of ['Content-Type', 'Accept']) {
+    if (!headers.has(name)) headers.set(name, 'application/json');
+  }
+  const response = await fetch(url, { method: 'POST', ...init, headers, body: JSON.stringify(data) });
   const text = await response.text();
   let body = text;
   try {
@@ -178,15 +177,16 @@ export async function fetchAllPages(firstUrl, { getItems, getNext, maxPages = 10
 export function createApiClient(baseUrl, { headers = {} } = {}) {
   const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   async function request(method, path, data, init = {}) {
+    // Later sources win: JSON defaults, then the client's headers, then this request's.
+    const merged = new Headers({ Accept: 'application/json' });
+    if (data !== undefined) merged.set('Content-Type', 'application/json');
+    for (const source of [typeof headers === 'function' ? headers() : headers, init.headers]) {
+      new Headers(source).forEach((value, name) => merged.set(name, value));
+    }
     const response = await fetch(new URL(path.replace(/^\//, ''), base), {
       ...init,
       method,
-      headers: {
-        Accept: 'application/json',
-        ...(data !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        ...(typeof headers === 'function' ? headers() : headers),
-        ...init.headers,
-      },
+      headers: merged,
       body: data !== undefined ? JSON.stringify(data) : undefined,
     });
     const text = await response.text();
