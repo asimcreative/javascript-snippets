@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - `roundTo` returned `NaN` for numbers that JavaScript writes in exponent notation, such as `roundTo(1e-7, 2)` or `roundTo(1.5e21)`, because it built the string `"1e-7e2"`. It now shifts the exponent instead, and the generated docs and site data are rebuilt.
+- `fetchJSON`, `postJSON` and `createApiClient` silently dropped headers passed as a `Headers` object or an array of pairs, for example an `Authorization` header. They also sent both values when a default was overridden in another letter case (`accept` and `Accept`). They now merge headers with the `Headers` class.
 
 ## 1.0.0 - 2026-12-16
 
