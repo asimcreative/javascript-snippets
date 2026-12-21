@@ -81,6 +81,17 @@ test('getCookie and setCookie (jsdom)', (t) => {
   assert.match(document.cookie, /city%20name=/);
 });
 
+test('getCookie is not broken by cookies with invalid percent-encoding', (t) => {
+  const { document, cleanup } = setupDom();
+  t.after(cleanup);
+  document.cookie = 'sale%=yes';
+  document.cookie = 'discount=50%';
+  setCookie('lang', 'ur');
+  assert.equal(getCookie('lang'), 'ur');
+  assert.equal(getCookie('discount'), '50%');
+  assert.equal(getCookie('missing'), null);
+});
+
 test('setCookie writes safe attributes', (t) => {
   const { cleanup } = setupDom();
   t.after(cleanup);
